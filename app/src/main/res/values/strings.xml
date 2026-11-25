@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Segnala copertura</string>
+    <!-- dal file "Zone problematiche.xlsx" -->
+    <string-array name="impianti">
+        <item>— Nessun impianto (punto lungo il percorso) —</item>
+        <item>Boscolungo (Abetone Cutugliano)</item>
+        <item>Pallerone (Aulla)</item>
+        <item>Le Motte (Abetone Cutugliano)</item>
+        <item>Uccelliera (Abetone Cutugliano)</item>
+        <item>Le Regine-Fontana Vaccaia (Abetone Cutugliano)</item>
+        <item>Val Di Luce (Abetone Cutugliano)</item>
+        <item>Careggine Caratella (Careggine)</item>
+        <item>Le Coste (Careggine)</item>
+        <item>Capanne Di Sopra (Careggine)</item>
+        <item>Orsetti (Careggine)</item>
+        <item>Vitiana (Coreglia Antelminelli)</item>
+        <item>Tereglio (Coreglia Antelminelli)</item>
+        <item>Pianosinatico (Abetone Cutugliano)</item>
+        <item>Pian Degli Ontani (Abetone Cutugliano)</item>
+        <item>Sassalbo (Fivizzano)</item>
+        <item>Tavernelle (Lucciana Nardi)</item>
+        <item>Piegaio Campo Sportivo (Pescaglia)</item>
+        <item>Fiano-Loppeglia (Pescaglia)</item>
+        <item>Prato-Serra (Podenzana)</item>
+        <item>Genicciola (Podenzana)</item>
+        <item>Mura\'-Vaggi (Podenzana)</item>
+        <item>Groppodalosio (Pontremoli)</item>
+        <item>Campotizzoro (San Marcello Piteglio)</item>
+        <item>Bardalone (San Marcello Piteglio)</item>
+        <item>Orecchiella (San Romano in Garfagnana)</item>
+        <item>Vibbiana (San Romano in Garfagnana)</item>
+        <item>Orzaglia (San Romano in Garfagnana)</item>
+        <item>Brica Metello</item>
+        <item>Villa Soraggio (Sillano Giuncugnano)</item>
+        <item>Camporanda (Sillano Giuncugnano)</item>
+        <item>Capanne Di Sillano (Sillano Giuncugnano)</item>
+        <item>Vergemoli (Fabbriche di Vergemoli)</item>
+        <item>Calomini (Fabbriche di Vergemoli)</item>
+        <item>Campolemisi (Fabbriche di Vergemoli)</item>
+    </string-array>
+</resources>
