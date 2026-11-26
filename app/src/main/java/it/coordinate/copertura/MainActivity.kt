@@ -58,6 +58,9 @@ class MainActivity : Activity() {
     private lateinit var bottoneInvia: Button
     private lateinit var testoGps: TextView
     private lateinit var testoRadio: TextView
+    private lateinit var barraLivello: LinearLayout
+    private lateinit var testoLivello: TextView
+    private lateinit var testoLivelloDettaglio: TextView
     private lateinit var sceltaImpianto: Spinner
     private lateinit var campoSimImpianto: EditText
     private lateinit var gruppoProblema: RadioGroup
@@ -244,6 +247,9 @@ class MainActivity : Activity() {
                                 else -> verde
                             }
                         )
+                        val (l, motivo) = Valutazione.radio(r)
+                        mostraLivello(l, "Voce: ${Valutazione.voce(r)} · $motivo
+Stima dal segnale: la prova dei dati si fa con \"Misura e salva\"")
                     }
                 }
                 principale.postDelayed(this, 3000)
@@ -251,6 +257,16 @@ class MainActivity : Activity() {
         }
         aggiornaRadio = giro
         principale.post(giro)
+    }
+
+    private fun mostraLivello(l: Livello, dettaglio: String) {
+        for (i in 0 until barraLivello.childCount) {
+            val pezzo = barraLivello.getChildAt(i)
+            (pezzo.background as GradientDrawable).setColor(if (i <= l.ordinal) l.colore else Color.parseColor("#E3E7EC"))
+        }
+        testoLivello.text = l.etichetta.uppercase()
+        testoLivello.setTextColor(l.colore)
+        testoLivelloDettaglio.text = dettaglio
     }
 
     // ---------------------------------------------------------------- salvataggio
@@ -293,6 +309,7 @@ class MainActivity : Activity() {
         thread {
             val radio = LettoreRadio.leggi(this)
             val misura = Rete.misura(this)
+            val giudizio = Valutazione.complessiva(radio, misura)
             val s = JSONObject()
                 .put("id", UUID.randomUUID().toString())
                 .put("dataOra", quando.toString())
@@ -317,6 +334,10 @@ class MainActivity : Activity() {
                 .put("celleVicine", radio.celleVicine)
                 .put("modelloTelefono", "${Build.MANUFACTURER} ${Build.MODEL} (Android ${Build.VERSION.RELEASE})")
                 .put("erroreRadio", radio.errore)
+                .put("valutazione", giudizio.livello.etichetta)
+                .put("voce", giudizio.voce)
+                .put("valutazioneDati", giudizio.dati?.etichetta ?: "Non misurati")
+                .put("motivoValutazione", giudizio.motivo)
             Coda.aggiungi(this, s)
             val inviate = try {
                 if (Rete.connesso(this)) Coda.invia(this) else 0
@@ -333,10 +354,15 @@ class MainActivity : Activity() {
                 aggiornaSalva()
                 aggiornaStato()
                 val esito = if (inviate > 0) "Salvata e inviata ✓" else "Salvata nel telefono: verrà inviata appena c'è rete"
+                val datiTesto = giudizio.dati?.etichetta?.lowercase() ?: "non misurati"
+                mostraLivello(giudizio.livello, "Voce: ${giudizio.voce} · Dati: $datiTesto · ${giudizio.motivo}")
                 AlertDialog.Builder(this)
                     .setTitle(esito)
                     .setMessage(
-                        "Segnale: ${radio.descrizione()}\n" +
+                        "VALUTAZIONE: ${giudizio.livello.etichetta.uppercase()}\n" +
+                            "Voce: ${giudizio.voce} · Dati: $datiTesto\n" +
+                            "(${giudizio.motivo})\n\n" +
+                            "Segnale: ${radio.descrizione()}\n" +
                             "Servizio: ${radio.statoServizio}\n" +
                             "Dati: ${misura.misuraDati}" +
                             (misura.latenzaMs?.let { " · risposta $it ms" } ?: "") +
@@ -455,6 +481,17 @@ class MainActivity : Activity() {
 
         testoGps = testo("In attesa dei permessi…", 15f, grigio)
         radice.addView(scheda("Posizione", testoGps))
+
+        barraLivello = LinearLayout(this).apply {
+            for (i in 0 until 5) {
+                addView(View(this@MainActivity).apply {
+                    background = GradientDrawable().apply { setColor(Color.parseColor("#E3E7EC")); cornerRadius = dp(4).toFloat() }
+                }, LinearLayout.LayoutParams(0, dp(22), 1f).apply { marginEnd = if (i < 4) dp(4) else 0 })
+            }
+        }
+        testoLivello = testo("…", 26f, grigio, true)
+        testoLivelloDettaglio = testo("", 14f, grigio)
+        radice.addView(scheda("Qualità per voce e dati", barraLivello, testoLivello, testoLivelloDettaglio))
 
         testoRadio = testo("Lettura del segnale…", 16f, grigio, true)
         radice.addView(scheda("Segnale misurato (si aggiorna ogni 3 secondi)", testoRadio))
