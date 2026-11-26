@@ -472,11 +472,11 @@ class MainActivity : Activity() {
             }
         }
         campoSimImpianto = EditText(this).apply {
-            hint = "Numero SIM installata nell'impianto"
+            hint = "Numero SIM installata nell'impianto (se c'è)"
             inputType = InputType.TYPE_CLASS_PHONE
             visibility = View.GONE
         }
-        radice.addView(scheda("Impianto", sceltaImpianto, campoSimImpianto))
+        radice.addView(scheda("Sito (impianto o zona)", sceltaImpianto, campoSimImpianto))
 
         gruppoProblema = gruppo(problemi).apply { setOnCheckedChangeListener { _, _ -> aggiornaSalva() } }
         radice.addView(scheda("Problema *", gruppoProblema))
