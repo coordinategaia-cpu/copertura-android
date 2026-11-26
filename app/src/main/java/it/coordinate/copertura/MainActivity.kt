@@ -248,8 +248,7 @@ class MainActivity : Activity() {
                             }
                         )
                         val (l, motivo) = Valutazione.radio(r)
-                        mostraLivello(l, "Voce: ${Valutazione.voce(r)} · $motivo
-Stima dal segnale: la prova dei dati si fa con \"Misura e salva\"")
+                        mostraLivello(l, "Voce: ${Valutazione.voce(r)} · $motivo\nStima dal segnale: la prova dei dati si fa con \"Misura e salva\"")
                     }
                 }
                 principale.postDelayed(this, 3000)
